@@ -16,6 +16,97 @@ The core principle:
 
 > The battery shunt becomes the authoritative measurement layer.
 
+# Smart Solar Kit v1 — TL;DR Architecture Diagram
+
+## 1️⃣ Physical Power + Measurement Layer
+
+                ☀️ Solar Panel
+                       │
+                       ▼
+              Charge Controller
+                       │
+                       ▼
+                  🔋 Battery (+)
+                       │
+                       │
+                  🔋 Battery (-)
+                       │
+                       ▼
+                   [ SHUNT ]
+                       │
+                       ▼
+                System Negative Bus
+                 │        │       │
+                 ▼        ▼       ▼
+              Inverter   Lights   Cooler
+
+
+KEY:
+- All current flows through the SHUNT.
+- The shunt measures every amp in and out of the battery.
+- This becomes the system’s “fuel gauge.”
+
+
+
+## 2️⃣ Telemetry + Control Layer
+
+                   [ SHUNT ]
+                       │
+                       ▼
+                📡 Gateway (ESP32)
+                       │
+              ┌────────┴────────┐
+              ▼                 ▼
+        🔌 Relay Outputs     WiFi / LTE
+       (Load Control)            │
+                                  ▼
+                               ☁️ Cloud
+
+
+
+## 3️⃣ Mobile App (Customer View)
+
+-------------------------------------------------
+|   Shed Power Status                          |
+|-----------------------------------------------|
+|   Battery:      78%                          |
+|   Current Load: 6.4A                         |
+|   Net Power:    -82W                         |
+|   Est. Runtime: 1.9 days                     |
+|-----------------------------------------------|
+|   Alerts:                                     
+|   • Solar not detected today                 
+|   • Deep discharge last night                
+|-----------------------------------------------|
+|   Controls:                                  
+|   [ Toggle Inverter ]                        
+|   [ Winter Mode ]                            
+|   [ Reset Cooler Circuit ]                   
+-------------------------------------------------
+
+
+
+## What This Enables (At a Glance)
+
+✔ Accurate battery SOC  
+✔ Runtime estimation  
+✔ Low-battery alerts  
+✔ Detect charging vs not charging  
+✔ Remote load control  
+✔ Fleet monitoring across installs  
+
+---
+
+## What It Does NOT Require
+
+✖ Documented battery BMS  
+✖ Smart inverter  
+✖ Smart loads  
+✖ Proprietary vendor app  
+
+The shunt is the truth source.
+The gateway turns it into SaaS.
+
 ---
 
 # System Architecture
